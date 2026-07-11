@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshit Kandhwey — Cloud & DevOps Engineer</title>
+<meta name="description" content="Cloud & DevOps Engineer in Bangalore — AWS infrastructure, Terraform, CI/CD pipelines, and enterprise cloud migrations.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-chip: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #ff9900;
+    --accent-2: #58a6ff;
+    --green: #3fb950;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 17, 23, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-name { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .nav-links a { color: var(--text-muted); font-size: 0.92rem; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  header { padding: 88px 0 64px; text-align: center; }
+  .hero-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg-chip);
+    color: var(--green); font-size: 0.85rem; margin-bottom: 20px;
+  }
+  h1 { font-size: 2.6rem; letter-spacing: -0.5px; }
+  .hero-title {
+    margin-top: 8px; font-size: 1.25rem; color: var(--text-muted);
+  }
+  .hero-title strong { color: var(--accent); font-weight: 600; }
+  .hero-actions { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 22px; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border);
+    color: var(--text); background: var(--bg-card); transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--text-muted); text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #0d1117; }
+  .btn-primary:hover { background: #ffb84d; border-color: #ffb84d; }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.6rem; margin-bottom: 24px; }
+  h2 .accent { color: var(--accent); }
+  .muted { color: var(--text-muted); }
+
+  /* Skills */
+  .skill-group { margin-bottom: 18px; }
+  .skill-group h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 14px; border-radius: 6px; font-size: 0.88rem;
+    background: var(--bg-chip); border: 1px solid var(--border);
+  }
+
+  /* Projects */
+  .project {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px; margin-bottom: 20px;
+    transition: border-color 0.15s;
+  }
+  .project:hover { border-color: var(--text-muted); }
+  .project h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .project .tagline { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px; }
+  .project ul { margin: 0 0 14px 20px; font-size: 0.93rem; }
+  .project li { margin-bottom: 5px; }
+  .project-links { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag {
+    font-size: 0.75rem; padding: 3px 10px; border-radius: 999px;
+    background: var(--bg-chip); border: 1px solid var(--border); color: var(--text-muted);
+  }
+
+  /* Impact */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .stat {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; text-align: center;
+  }
+  .stat .num { font-size: 1.7rem; font-weight: 700; color: var(--accent); }
+  .stat .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* Certifications */
+  .certs { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cert {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 20px; color: var(--text);
+  }
+  .cert:hover { border-color: var(--accent); text-decoration: none; }
+  .cert .icon { font-size: 1.5rem; }
+  .cert .name { font-weight: 600; font-size: 0.95rem; }
+  .cert .sub { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+  footer .links { display: flex; gap: 20px; justify-content: center; margin-bottom: 14px; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    header { padding: 56px 0 40px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name">Harshit Kandhwey</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#impact">Impact</a>
+      <a href="#certifications">Certifications</a>
+      <a href="Harshit_Kandhwey_Resume.pdf">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<header class="container">
+  <div class="hero-badge">● Open to senior DevOps / Cloud Engineer roles</div>
+  <h1>Harshit Kandhwey</h1>
+  <p class="hero-title">Cloud &amp; DevOps Engineer — <strong>AWS</strong> infrastructure · <strong>Terraform</strong> · CI/CD pipelines · Enterprise migrations</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="Harshit_Kandhwey_Resume.pdf">Download Resume</a>
+    <a class="btn" href="https://github.com/harshit-kandhwey" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/harshitkandhwey" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="mailto:harshitkandhwey@outlook.com">Email</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2>About <span class="accent">Me</span></h2>
+    <p>I'm a Cloud &amp; DevOps Engineer based in Bangalore who enjoys turning messy infrastructure into clean, automated systems. Currently at Trianz, I work with Fortune 500 clients on enterprise AWS migrations across healthcare, finance, and telecom — the kind where uptime and cost both matter.</p>
+    <p style="margin-top:12px;" class="muted">Right now I'm extending my ephemeral CI/CD platform with EKS and Helm-based deployments, and exploring Kubernetes, ArgoCD, and GitOps patterns on top of an existing Terraform + ECS stack.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Tech <span class="accent">Stack</span></h2>
+    <div class="skill-group">
+      <h3>Cloud</h3>
+      <div class="chips">
+        <span class="chip">AWS</span><span class="chip">EC2</span><span class="chip">ECS Fargate</span><span class="chip">RDS</span><span class="chip">S3</span><span class="chip">Lambda</span><span class="chip">CloudWatch</span><span class="chip">VPC</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>IaC &amp; CI/CD</h3>
+      <div class="chips">
+        <span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">Ansible</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Containers &amp; Observability</h3>
+      <div class="chips">
+        <span class="chip">Docker</span><span class="chip">Prometheus</span><span class="chip">Grafana</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Scripting &amp; OS</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Featured <span class="accent">Projects</span></h2>
+
+    <div class="project">
+      <h3>Ephemeral Deploy — Ephemeral AWS CI/CD Platform</h3>
+      <p class="tagline">Full AWS infrastructure provisioned per deploy, tested, then auto-destroyed — $0 cost at idle.</p>
+      <ul>
+        <li>Modular Terraform across 8 modules with S3 remote state and per-environment isolation</li>
+        <li>OIDC-based keyless CI/CD; Terraform-native blue-green deployments with automated health checks and instant rollback</li>
+        <li>4-tier VPC, layered secrets (SSM → Secrets Manager → ECS runtime injection)</li>
+        <li>Prometheus + Grafana + CloudWatch observability; Fargate Spot dev environments self-destruct after 45 min — ~$0.02 per run</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/harshit-kandhwey/Ephemeral-Deploy" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="tags">
+        <span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">ECS Fargate</span><span class="tag">GitHub Actions</span><span class="tag">Grafana</span><span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3>Cloud Instance Recommender</h3>
+      <p class="tagline">Multi-cloud VM rightsizing tool for AWS, Azure, and GCP — runs entirely in the browser, no data leaves your machine.</p>
+      <ul>
+        <li>Rule engine applies ENV / OS / Workload / Compliance / Min Gen filters per row — manual cloud-assessment logic, automated</li>
+        <li>N/2 · N · N+1 rightsizing strategy driven by actual CPU &amp; memory utilization</li>
+        <li>Exports AWS Pricing Calculator bulk import CSV; side-by-side multi-cloud comparison</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://harshit-kandhwey.github.io/Cloud-Instance-Recommender/" target="_blank" rel="noopener">Live Demo →</a>
+        <a href="https://github.com/harshit-kandhwey/Cloud-Instance-Recommender" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="tags">
+        <span class="tag">JavaScript</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">GitHub Pages</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <h3>EC2-Docker-Pipeline — 3-Tier Application on AWS</h3>
+      <p class="tagline">Full 3-tier app (React + Node.js + MongoDB) deployed on AWS with IaC and automated CI/CD.</p>
+      <ul>
+        <li>Terraform-provisioned VPC, EC2, and IAM; Docker Compose orchestration</li>
+        <li>GitHub Actions CI/CD with SSH deploy and health checks — push to live in ~2–3 minutes</li>
+        <li>Security hardening: IP-restricted SSH, EBS encryption, IMDSv2, least-privilege IAM</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/harshit-kandhwey/EC2-Docker-Pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="tags">
+        <span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">React</span><span class="tag">Node.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="container">
+    <h2>Impact at a <span class="accent">Glance</span></h2>
+    <p class="muted" style="margin-bottom:20px;">Numbers from 2.5 years at Trianz, across GE Healthcare, MUFG, and Telenor:</p>
+    <div class="stats">
+      <div class="stat"><div class="num">$200K+</div><div class="label">Annual cloud savings delivered</div></div>
+      <div class="stat"><div class="num">70%</div><div class="label">Manual pre-migration effort reduced</div></div>
+      <div class="stat"><div class="num">500+</div><div class="label">Servers automated &amp; validated</div></div>
+      <div class="stat"><div class="num">99.5%</div><div class="label">Uptime SLA maintained</div></div>
+      <div class="stat"><div class="num">200+</div><div class="label">Infrastructure assessments conducted</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <h2>Certifi<span class="accent">cations</span></h2>
+    <div class="certs">
+      <a class="cert" href="https://www.credly.com/badges/fa8ddffb-6007-4d5d-a265-e1d257d02229/public_url" target="_blank" rel="noopener">
+        <span class="icon">🏅</span>
+        <span><span class="name">AWS Certified Solutions Architect — Associate</span><br><span class="sub">Verify on Credly →</span></span>
+      </a>
+      <a class="cert" href="https://www.credly.com/badges/1f26df72-2ef1-42a8-900e-30ac35d8ff78/public_url" target="_blank" rel="noopener">
+        <span class="icon">🏅</span>
+        <span><span class="name">AWS Certified Cloud Practitioner</span><br><span class="sub">Verify on Credly →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="https://github.com/harshit-kandhwey" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/harshitkandhwey" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:harshitkandhwey@outlook.com">Email</a>
+    <a href="Harshit_Kandhwey_Resume.pdf">Resume</a>
+  </div>
+  <div>Bangalore, India · Cloud &amp; DevOps Engineer</div>
+</footer>
+
+</body>
+</html>
